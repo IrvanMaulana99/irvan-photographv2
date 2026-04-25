@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Irvan Maulana — Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://res.cloudinary.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #0a0a0a;
+    --ink-soft: #555;
+    --ink-faint: #999;
+    --line: #ececec;
+    --line-soft: #f4f4f4;
+    --accent: #1a6bff;
+    --serif: "Playfair Display", Georgia, serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+    --pad: 32px;
+    --header-h: 68px;
+    --container: 1280px;
+  }
+
+  @media (max-width: 720px) { :root { --pad: 18px; --header-h: 58px; } }
+  @media (max-width: 420px) { :root { --pad: 14px; } }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); }
+  body {
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- HEADER ---------- */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    height: var(--header-h);
+  }
+  .header-inner {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 var(--pad);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .logo .dot {
+    width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
+    display: inline-block; transform: translateY(-2px);
+  }
+  @media (max-width: 480px) {
+    .logo { font-size: 18px; }
+    .logo .second { display: none; }
+  }
+
+  .breadcrumb {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+    min-width: 0;
+  }
+  body.in-series .breadcrumb { display: flex; }
+  .breadcrumb .sep { color: var(--ink-faint); }
+  .breadcrumb .crumb-static { display: inline; }
+  .breadcrumb .current {
+    color: var(--ink); font-weight: 500;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  @media (max-width: 600px) {
+    .breadcrumb .crumb-static, .breadcrumb .sep:first-of-type { display: none; }
+  }
+
+  .nav-right {
+    display: flex; align-items: center; gap: 24px;
+    font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .nav-right .meta { display: flex; align-items: center; gap: 8px; }
+  .nav-right .meta::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); display: inline-block;
+  }
+  body.in-series .nav-right { display: none; }
+  @media (max-width: 720px) { .nav-right { font-size: 11px; } }
+
+  .back-btn {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--ink);
+    padding: 7px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+    flex-shrink: 0;
+  }
+  .back-btn:hover { border-color: var(--accent); color: var(--accent); }
+  body.in-series .back-btn { display: inline-flex; }
+  @media (max-width: 480px) {
+    .back-btn { padding: 6px 10px; font-size: 12px; }
+    .back-btn .lbl { display: none; }
+  }
+
+  /* ---------- MAIN ---------- */
+  main { max-width: var(--container); margin: 0 auto; padding: 0 var(--pad); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 96px 0 80px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .hero .eyebrow::before {
+    content: ""; width: 32px; height: 1px; background: var(--ink);
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(40px, 8vw, 116px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+  .hero .lede {
+    font-size: clamp(15px, 1.6vw, 18px);
+    color: var(--ink-soft);
+    max-width: 620px;
+    line-height: 1.6;
+    margin-bottom: 56px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .stat {
+    padding: 24px 24px 0 0;
+    border-right: 1px solid var(--line);
+  }
+  .stat:last-child { border-right: 0; }
+  .stat .num {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: clamp(28px, 3.4vw, 40px);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat .num em { color: var(--accent); font-style: normal; }
+  .stat .label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  @media (max-width: 720px) {
+    .hero { padding: 64px 0 48px; }
+    .hero .lede { margin-bottom: 40px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat { padding: 18px 14px 18px 0; border-bottom: 1px solid var(--line); }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(3), .stat:nth-child(4) { padding-top: 18px; padding-bottom: 0; border-bottom: 0; }
+  }
+
+  /* ---------- SECTION HEAD ---------- */
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 80px 0 40px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(28px, 4vw, 48px);
+    letter-spacing: -0.015em;
+    line-height: 1;
+  }
+  .section-head .right {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-align: right;
+  }
+  @media (max-width: 600px) {
+    .section-head { padding: 56px 0 28px; }
+    .section-head .right { text-align: left; }
+  }
+
+  /* ---------- SERIES GRID (home) ---------- */
+  .series-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px 24px;
+    padding-bottom: 100px;
+  }
+  @media (max-width: 600px) { .series-grid { gap: 28px 12px; } }
+
+  .cover { cursor: pointer; display: block; min-width: 0; }
+  .cover-img {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--line-soft);
+    margin-bottom: 16px;
+  }
+  .cover-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: transform;
+  }
+  .cover:hover .cover-img img { transform: scale(1.04); }
+  .cover-img::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.18) 100%);
+    pointer-events: none;
+  }
+  .cover-num {
+    position: absolute; top: 14px; left: 14px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #fff;
+    letter-spacing: 0.1em;
+    z-index: 2;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+  }
+  .cover-pin {
+    position: absolute; top: 14px; right: 14px;
+    background: rgba(255,255,255,0.92);
+    padding: 5px 9px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    z-index: 2;
+    font-weight: 500;
+  }
+  .cover-meta {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+  }
+  .cover-meta .title-block { flex: 1; min-width: 0; }
+  .cover-meta h3 {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.2vw, 28px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+    line-height: 1.1;
+  }
+  .cover-meta .sub {
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cover-meta .count {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .cover-meta .count::before { content: "→ "; color: var(--accent); }
+  @media (max-width: 480px) {
+    .cover-meta .count { font-size: 11px; }
+    .cover-img { margin-bottom: 12px; }
+  }
+
+  /* ---------- SERIES VIEW ---------- */
+  .series-view { display: none; padding-top: 40px; padding-bottom: 100px; }
+  body.in-series .home-view { display: none; }
+  body.in-series .series-view { display: block; }
+
+  .series-header {
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: end;
+  }
+  .series-header .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .series-header h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(40px, 7vw, 96px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+  }
+  .series-header .desc {
+    font-size: clamp(15px, 1.4vw, 17px);
+    color: var(--ink-soft);
+    max-width: 560px;
+    line-height: 1.6;
+  }
+  .series-header .stats-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-end;
+    text-align: right;
+    font-family: var(--sans);
+    font-size: 10px;
+    color: var(--ink-soft);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .series-header .stats-mini b {
+    font-family: var(--serif);
+    font-size: 28px;
+    color: var(--ink);
+    font-weight: 500;
+    display: block;
+    margin-top: 4px;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 720px) {
+    .series-header { grid-template-columns: 1fr; gap: 20px; padding-bottom: 32px; margin-bottom: 28px; }
+    .series-header .stats-mini { flex-direction: row; gap: 28px; align-items: flex-start; text-align: left; }
+  }
+
+  /* ---------- MASONRY (CSS columns; preserves photo aspect) ---------- */
+  .masonry {
+    column-count: 3;
+    column-gap: 20px;
+  }
+  @media (max-width: 1024px) { .masonry { column-count: 2; } }
+  @media (max-width: 600px)  { .masonry { column-count: 2; column-gap: 10px; }
+                                .photo { margin-bottom: 10px; } }
+
+  .photo {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    cursor: zoom-in;
+    background: var(--line-soft);
+    position: relative;
+    overflow: hidden;
+  }
+  @media (max-width: 600px) { .photo { margin-bottom: 12px; } }
+  .photo img {
+    width: 100%; height: auto; display: block;
+    transition: opacity 0.4s ease;
+  }
+  .photo:hover img { opacity: 0.92; }
+  .photo .photo-num {
+    position: absolute;
+    bottom: 10px; left: 10px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: #fff;
+    background: rgba(0,0,0,0.55);
+    padding: 4px 8px;
+    letter-spacing: 0.1em;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .photo:hover .photo-num { opacity: 1; }
+  @media (hover: none) { .photo .photo-num { opacity: 1; } }
+
+  /* ---------- REVEAL ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---------- LIGHTBOX (modal on desktop, full-screen on mobile) ---------- */
+  .lightbox {
+    position: fixed; inset: 0;
+    background: rgba(15, 15, 15, 0.55);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    z-index: 100;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 40px 24px;
+  }
+  .lightbox.open { display: flex; }
+
+  .lb-modal {
+    background: #fff;
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+    position: relative;
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,0.35);
+  }
+
+  .lb-close {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.92);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 5;
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.25s ease;
+  }
+  .lb-close:hover { border-color: var(--accent); color: var(--accent); transform: rotate(90deg); }
+  .lb-close svg { width: 14px; height: 14px; }
+
+  .lb-stage {
+    flex: 0 0 auto;
+    padding: 0;
+    display: block;
+    width: 100%;
+    background: #fafafa;
+  }
+  .lb-img-wrap { width: 100%; display: block; }
+  .lb-img-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+
+  .lb-info {
+    width: 100%;
+    margin: 0;
+    padding: 24px 24px 16px;
+    background: #fff;
+  }
+
+  /* Mobile: modal stretches edge to edge */
+  @media (max-width: 600px) {
+    .lightbox { padding: 0; align-items: stretch; }
+    .lb-modal { max-width: none; min-height: 100vh; box-shadow: none; }
+    .lb-img-wrap img { max-height: 60vh; }
+  }
+  .lb-title {
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    color: var(--ink);
+    word-wrap: break-word;
+  }
+  .lb-title .accent { color: var(--accent); }
+  .lb-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .lb-col h4 {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .lb-col-left .camera { font-size: 14px; font-weight: 500; margin-bottom: 4px; line-height: 1.5; }
+  .lb-col-left .lens { color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+  .lb-col-left .series-tag {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 10px;
+    background: var(--line-soft);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .exif {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--ink);
+  }
+  .exif .row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 12px;
+  }
+  .exif .row span:first-child { color: var(--ink-faint); }
+
+  .lb-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--line);
+    gap: 12px;
+  }
+  .lb-bottom a { color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-bottom .when { white-space: nowrap; }
+  .lb-bottom .when .time { color: var(--ink); margin-left: 8px; padding-left: 8px; border-left: 1px solid var(--line); }
+
+  .lb-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0 56px;
+    gap: 12px;
+  }
+  .lb-arrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--sans);
+    font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink);
+    padding: 11px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: all 0.25s ease;
+    font-weight: 500;
+  }
+  .lb-arrow:hover { border-color: var(--accent); color: var(--accent); }
+  .lb-arrow:disabled { opacity: 0.3; cursor: not-allowed; }
+  .lb-arrow:disabled:hover { border-color: var(--line); color: var(--ink); }
+  .lb-arrow svg { width: 14px; height: 14px; }
+  .lb-counter {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+  .lb-counter .total { color: var(--ink-faint); font-weight: 400; }
+
+  @media (max-width: 600px) {
+    .lb-info { padding: 20px 18px 14px; }
+    .lb-cols { grid-template-columns: 1fr; gap: 20px; }
+    .lb-bottom { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 0; }
+    .lb-arrow { padding: 10px 14px; }
+    .lb-arrow .lbl { display: none; }
+    .lb-title { font-size: 13px; margin-bottom: 18px; }
+    .exif .row { grid-template-columns: 80px 1fr; }
+  }
+
+  /* ---------- FOOTER (minimal — no contact) ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    margin-top: 24px;
+    padding: 24px var(--pad);
+  }
+  .footer-bottom {
+    max-width: var(--container);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    gap: 12px;
+  }
+  @media (max-width: 600px) {
+    .footer-bottom { flex-direction: column; gap: 6px; letter-spacing: 0.08em; }
+  }
+
+  body.lb-open { overflow: hidden; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo" id="logo">
+      Irvan<span class="dot"></span><span class="second">Maulana</span>
+    </div>
+    <nav class="breadcrumb" id="breadcrumb">
+      <button class="back-btn" id="backBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span class="lbl">Back</span>
+      </button>
+      <span class="sep">/</span>
+      <span class="crumb-static">Series</span>
+      <span class="sep">/</span>
+      <span class="current" id="bcCurrent">—</span>
+    </nav>
+    <div class="nav-right">
+      <span class="meta">Garut, Indonesia</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HOME VIEW ============ -->
+  <section class="home-view" id="homeView">
+    <section class="hero">
+      <div class="eyebrow">Photographer · Est. 2019</div>
+      <h1>Capturing<br/>quiet <em>moments</em>,<br/>across Indonesia.</h1>
+      <p class="lede">Personal archive by Irvan Maulana — a collection of editorial &amp; documentary photographs taken across Java. Shot mostly on a Fujifilm X-T4 and a single 35mm prime, often during the slow hours of morning and dusk.</p>
+
+      <div class="stats">
+        <div class="stat"><div class="num" id="statSeries">5</div><div class="label">Series</div></div>
+        <div class="stat"><div class="num" id="statPhotos">—</div><div class="label">Photographs</div></div>
+        <div class="stat"><div class="num"><em>5</em></div><div class="label">Years Active</div></div>
+        <div class="stat"><div class="num">02</div><div class="label">Cameras Used</div></div>
+      </div>
+    </section>
+
+    <div class="section-head reveal">
+      <h2>Selected <em style="font-style:italic;color:var(--accent)">series</em></h2>
+      <div class="right">A quiet archive<br/>2020 — 2025</div>
+    </div>
+
+    <div class="series-grid" id="seriesGrid"></div>
+  </section>
+
+  <!-- ============ SERIES VIEW ============ -->
+  <section class="series-view" id="seriesView">
+    <header class="series-header">
+      <div>
+        <div class="eyebrow" id="svEyebrow">Series · —</div>
+        <h1 id="svTitle">—</h1>
+        <p class="desc" id="svDesc">—</p>
+      </div>
+      <div class="stats-mini">
+        <div>Photographs<b id="svCount">0</b></div>
+        <div>Year<b id="svYear">—</b></div>
+      </div>
+    </header>
+
+    <div class="masonry" id="masonry"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-bottom">
+    <span>© 2025 Irvan Maulana · All photographs.</span>
+    <span>Garut, Indonesia · 7.22°S 107.91°E</span>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-modal" role="document">
+    <button class="lb-close" id="lbClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+
+    <div class="lb-stage">
+      <div class="lb-img-wrap">
+        <img id="lbImg" alt="" />
+      </div>
+    </div>
+
+    <div class="lb-info">
+      <div class="lb-title" id="lbTitle">—</div>
+      <div class="lb-cols">
+        <div class="lb-col lb-col-left">
+          <h4>Capture</h4>
+          <p class="camera" id="lbCamera">—</p>
+          <p class="lens" id="lbLens">—</p>
+          <span class="series-tag" id="lbSeries">—</span>
+        </div>
+        <div class="lb-col">
+          <h4>Technical · EXIF</h4>
+          <div class="exif" id="lbExif"></div>
+        </div>
+      </div>
+      <div class="lb-bottom">
+        <a id="lbUrl" href="#" target="_blank" rel="noopener">irvanmaulana.id/photo/—</a>
+        <span class="when"><span id="lbDate">—</span><span class="time" id="lbTime">—</span></span>
+      </div>
+      <div class="lb-nav">
+        <button class="lb-arrow" id="lbPrev">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <span class="lbl">Prev</span>
+        </button>
+        <div class="lb-counter"><span id="lbIdx">01</span> <span class="total">/ <span id="lbTotal">00</span></span></div>
+        <button class="lb-arrow" id="lbNext">
+          <span class="lbl">Next</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================
+     CONFIG — to swap in real photos later, change CLOUD to your
+     own Cloudinary cloud name and edit each photo's `id` (the
+     Cloudinary public_id). Everything else (URLs, thumbnails,
+     responsive sizes) is generated automatically.
+     ============================================================ */
+  const CLOUD = 'demo';
+
+  const CAMERAS = {
+    fuji:  { body: 'Fujifilm X-T4',     lens: 'XF 35mm f/1.4 R' },
+    fuji2: { body: 'Fujifilm X-T4',     lens: 'XF 23mm f/2 R WR' },
+    sony:  { body: 'Sony A7 III',       lens: 'Sony 55mm f/1.8 ZA' },
+    sony2: { body: 'Sony A7 III',       lens: 'Tamron 28-75mm f/2.8' },
+  };
+
+  // Aspect ratios drive both Cloudinary crop AND <img width/height> hints.
+  const RATIOS = {
+    '3:2':  [3, 2],
+    '2:3':  [2, 3],
+    '4:5':  [4, 5],
+    '5:4':  [5, 4],
+    '1:1':  [1, 1],
+    '16:9': [16, 9],
+    '9:16': [9, 16],
+  };
+
+  function dims(ratio, baseW) {
+    const [a, b] = RATIOS[ratio] || RATIOS['3:2'];
+    return { w: baseW, h: Math.round(baseW * b / a) };
+  }
+  function cld(id, ratio, w) {
+    const { h } = dims(ratio, w);
+    return `https://res.cloudinary.com/${CLOUD}/image/upload`
+         + `/c_fill,g_auto,w_${w},h_${h},q_auto,f_auto/${id}`;
+  }
+  function urls(id, ratio) {
+    return {
+      thumb: cld(id, ratio, 800),    // masonry / cover render size
+      full:  cld(id, ratio, 2000),   // lightbox (full-bleed, higher-res)
+      ratio,
+      ...dims(ratio, 1600),
+    };
+  }
+
+  /* ============================================================
+     DATA — easy to edit. Each photo only needs:
+       id, ratio, title, time, camera (key into CAMERAS),
+       focal, aperture, shutter, iso, date
+     ============================================================ */
+  const SERIES = [
+    {
+      id: 'yogyakarta',
+      title: 'Yogyakarta',
+      subtitle: 'Mornings on Malioboro',
+      year: '2024',
+      desc: 'Street vignettes, temple silhouettes, and the slow rhythm of becak drivers waiting for fares — captured across three rainy mornings in Kota Yogyakarta.',
+      cover: 'samples/people/jazz',
+      coverRatio: '4:5',
+      photos: [
+        { id: 'samples/landscapes/architecture-signs', ratio: '3:2', title: 'Tugu, before sunrise',  time: '05:42', camera: 'fuji',  focal: '35mm', aperture: 'f/2.0', shutter: '1/250s', iso: '400',  date: '2024.03.14' },
+        { id: 'samples/people/jazz',                   ratio: '2:3', title: 'Becak driver, waiting', time: '06:18', camera: 'fuji',  focal: '35mm', aperture: 'f/1.4', shutter: '1/500s', iso: '200',  date: '2024.03.14' },
+        { id: 'samples/landscapes/beach-boat',         ratio: '3:2', title: 'Malioboro after rain',  time: '07:04', camera: 'fuji',  focal: '35mm', aperture: 'f/4.0', shutter: '1/125s', iso: '800',  date: '2024.03.15' },
+        { id: 'samples/people/kitchen-bar',            ratio: '4:5', title: 'Pasar Beringharjo',     time: '09:30', camera: 'fuji2', focal: '23mm', aperture: 'f/2.0', shutter: '1/160s', iso: '1600', date: '2024.03.15' },
+        { id: 'samples/coffee',                        ratio: '3:2', title: 'Kraton walls',          time: '16:48', camera: 'fuji',  focal: '35mm', aperture: 'f/2.8', shutter: '1/320s', iso: '320',  date: '2024.03.16' },
+        { id: 'samples/imagecon-group',                ratio: '3:2', title: 'Prambanan, golden hour',time: '17:22', camera: 'fuji2', focal: '23mm', aperture: 'f/8.0', shutter: '1/200s', iso: '160',  date: '2024.03.16' },
+        { id: 'samples/man-portrait',                  ratio: '2:3', title: 'Quiet alley, Kotagede', time: '06:55', camera: 'fuji',  focal: '35mm', aperture: 'f/1.4', shutter: '1/640s', iso: '200',  date: '2024.03.17' },
+      ],
+    },
+    {
+      id: 'bandung',
+      title: 'Bandung',
+      subtitle: 'In the highland mist',
+      year: '2024',
+      desc: 'Tea estates, brutalist colonial buildings, and the long climb up to Tangkuban Perahu. A study in fog, asphalt, and patience.',
+      cover: 'samples/landscapes/nature-mountains',
+      coverRatio: '4:5',
+      photos: [
+        { id: 'samples/landscapes/nature-mountains',   ratio: '3:2', title: 'Tea field, Pangalengan', time: '06:10', camera: 'sony',  focal: '55mm', aperture: 'f/2.8', shutter: '1/400s', iso: '200',  date: '2024.06.02' },
+        { id: 'samples/balloons',                      ratio: '2:3', title: 'Gedung Sate facade',     time: '08:24', camera: 'sony2', focal: '35mm', aperture: 'f/5.6', shutter: '1/250s', iso: '160',  date: '2024.06.03' },
+        { id: 'samples/landscapes/landscape-panorama', ratio: '16:9',title: 'Mist, Tangkuban Perahu', time: '06:32', camera: 'sony',  focal: '55mm', aperture: 'f/4.0', shutter: '1/200s', iso: '400',  date: '2024.06.04' },
+        { id: 'samples/sheep',                         ratio: '3:2', title: 'Braga, evening',         time: '19:15', camera: 'sony2', focal: '50mm', aperture: 'f/2.0', shutter: '1/80s',  iso: '1250', date: '2024.06.03' },
+        { id: 'samples/animals/reindeer',              ratio: '2:3', title: 'Highway 23, dusk',       time: '17:48', camera: 'sony',  focal: '55mm', aperture: 'f/1.8', shutter: '1/500s', iso: '200',  date: '2024.06.04' },
+        { id: 'samples/landscapes/beach-boat',         ratio: '3:2', title: 'Lembang fog',            time: '07:02', camera: 'sony2', focal: '28mm', aperture: 'f/4.0', shutter: '1/320s', iso: '320',  date: '2024.06.05' },
+      ],
+    },
+    {
+      id: 'garut',
+      title: 'Garut',
+      subtitle: 'Hometown notes',
+      year: '2023 — Now',
+      desc: 'An ongoing record of my hometown — Cipanas hot springs, Mount Cikuray on a clear morning, the family kitchen, the warung where I had my first coffee.',
+      cover: 'samples/coffee',
+      coverRatio: '4:5',
+      photos: [
+        { id: 'samples/landscapes/architecture-signs', ratio: '3:2', title: 'Cikuray, before sunrise', time: '04:38', camera: 'fuji',  focal: '35mm', aperture: 'f/8.0', shutter: '1/30s',  iso: '800',  date: '2023.11.22' },
+        { id: 'samples/people/kitchen-bar',            ratio: '2:3', title: 'Ibu, in the kitchen',     time: '06:12', camera: 'fuji',  focal: '35mm', aperture: 'f/1.4', shutter: '1/125s', iso: '1600', date: '2023.12.30' },
+        { id: 'samples/coffee',                        ratio: '3:2', title: 'Cipanas pool, early',     time: '06:45', camera: 'fuji2', focal: '23mm', aperture: 'f/2.8', shutter: '1/250s', iso: '400',  date: '2024.01.05' },
+        { id: 'samples/landscapes/beach-boat',         ratio: '3:2', title: 'Sawah, after the rain',   time: '15:18', camera: 'fuji',  focal: '35mm', aperture: 'f/4.0', shutter: '1/500s', iso: '200',  date: '2024.02.18' },
+        { id: 'samples/bike',                          ratio: '3:2', title: 'Warung kopi, Cilawu',     time: '08:30', camera: 'fuji',  focal: '35mm', aperture: 'f/1.4', shutter: '1/100s', iso: '3200', date: '2024.04.12' },
+        { id: 'samples/animals/three-dogs',            ratio: '4:5', title: 'Papandayan trail',        time: '09:22', camera: 'fuji2', focal: '23mm', aperture: 'f/5.6', shutter: '1/400s', iso: '160',  date: '2024.07.20' },
+        { id: 'samples/food/spices',                   ratio: '3:2', title: 'Family altar, Eid',       time: '07:00', camera: 'fuji',  focal: '35mm', aperture: 'f/2.0', shutter: '1/60s',  iso: '1600', date: '2024.04.10' },
+        { id: 'samples/food/dessert',                  ratio: '3:2', title: 'Cikuray, the descent',    time: '14:50', camera: 'fuji',  focal: '35mm', aperture: 'f/8.0', shutter: '1/250s', iso: '200',  date: '2024.09.03' },
+      ],
+    },
+    {
+      id: 'solo',
+      title: 'Solo',
+      subtitle: 'Surakarta, slowly',
+      year: '2023',
+      desc: 'Three days walking through Pasar Klewer, Kraton Surakarta, and the quiet courtyards of Mangkunegaran. A city that moves on its own clock.',
+      cover: 'samples/people/bicycle',
+      coverRatio: '4:5',
+      photos: [
+        { id: 'samples/people/bicycle',         ratio: '3:2', title: 'Pasar Klewer, batik bolt', time: '08:12', camera: 'fuji',  focal: '35mm', aperture: 'f/2.0', shutter: '1/200s', iso: '800',  date: '2023.08.14' },
+        { id: 'samples/people/smiling-man',     ratio: '2:3', title: 'Kraton inner court',       time: '10:34', camera: 'fuji2', focal: '23mm', aperture: 'f/4.0', shutter: '1/250s', iso: '400',  date: '2023.08.15' },
+        { id: 'samples/imagecon-group',         ratio: '3:2', title: 'Mangkunegaran columns',    time: '11:08', camera: 'fuji',  focal: '35mm', aperture: 'f/5.6', shutter: '1/160s', iso: '320',  date: '2023.08.15' },
+        { id: 'samples/people/boy-snow-hoodie', ratio: '2:3', title: 'Becak, Slamet Riyadi',     time: '17:46', camera: 'fuji',  focal: '35mm', aperture: 'f/1.4', shutter: '1/500s', iso: '200',  date: '2023.08.16' },
+        { id: 'samples/two-ladies',             ratio: '4:5', title: 'Tea seller, dawn',         time: '05:22', camera: 'fuji2', focal: '23mm', aperture: 'f/2.0', shutter: '1/125s', iso: '1600', date: '2023.08.16' },
+        { id: 'samples/man-portrait',           ratio: '3:2', title: 'Pasar Triwindu',           time: '13:14', camera: 'fuji',  focal: '35mm', aperture: 'f/2.8', shutter: '1/200s', iso: '640',  date: '2023.08.17' },
+      ],
+    },
+    {
+      id: 'random',
+      title: 'Random',
+      subtitle: 'Scrap roll · misc.',
+      year: '2020 — 2025',
+      desc: 'Loose frames that never found a home in a series — friends, accidents of light, half-eaten meals, the back of a moving train. The honest stuff.',
+      cover: 'samples/animals/cat',
+      coverRatio: '4:5',
+      photos: [
+        { id: 'samples/animals/cat',         ratio: '2:3', title: 'Untitled #214',          time: '14:30', camera: 'fuji',  focal: '35mm', aperture: 'f/1.4', shutter: '1/640s', iso: '200',  date: '2022.05.11' },
+        { id: 'samples/animals/kangaroo',    ratio: '3:2', title: 'Train window, KA Argo',  time: '06:45', camera: 'sony',  focal: '55mm', aperture: 'f/2.0', shutter: '1/1000s',iso: '160',  date: '2023.02.04' },
+        { id: 'samples/people/jazz',         ratio: '3:2', title: 'Kawan, late dinner',     time: '21:18', camera: 'fuji',  focal: '35mm', aperture: 'f/1.4', shutter: '1/60s',  iso: '3200', date: '2023.10.27' },
+        { id: 'samples/balloons',            ratio: '2:3', title: 'Light through curtain',  time: '15:55', camera: 'fuji2', focal: '23mm', aperture: 'f/2.0', shutter: '1/200s', iso: '400',  date: '2024.01.18' },
+        { id: 'samples/coffee',              ratio: '3:2', title: 'Untitled #287',          time: '10:08', camera: 'sony2', focal: '50mm', aperture: 'f/2.8', shutter: '1/250s', iso: '320',  date: '2024.06.30' },
+        { id: 'samples/food/dessert',        ratio: '3:2', title: 'Coffee, Jakarta',        time: '07:22', camera: 'fuji',  focal: '35mm', aperture: 'f/1.4', shutter: '1/100s', iso: '800',  date: '2025.01.09' },
+        { id: 'samples/food/fish-vegetables',ratio: '2:3', title: 'Bus terminal, 23:14',    time: '23:14', camera: 'fuji',  focal: '35mm', aperture: 'f/1.4', shutter: '1/80s',  iso: '6400', date: '2024.11.03' },
+      ],
+    },
+  ];
+
+  // pre-compute URLs once
+  SERIES.forEach(s => {
+    s.coverUrl = cld(s.cover, s.coverRatio || '4:5', 900);
+    s.photos.forEach(p => Object.assign(p, urls(p.id, p.ratio)));
+  });
+
+  /* ---------------- STATE ---------------- */
+  const state = { currentSeries: null, lbIndex: -1 };
+
+  /* ---------------- DOM ---------------- */
+  const $ = (id) => document.getElementById(id);
+  const seriesGrid = $('seriesGrid');
+  const masonry    = $('masonry');
+  const lightbox   = $('lightbox');
+
+  /* ---------------- INIT ---------------- */
+  function init() {
+    renderHome();
+    renderStats();
+    bindGlobal();
+    initObserver();
+    handleHash();
+    window.addEventListener('hashchange', handleHash);
+  }
+
+  /* ---------------- HOME ---------------- */
+  function renderHome() {
+    const frag = document.createDocumentFragment();
+    SERIES.forEach((s, i) => {
+      const card = document.createElement('article');
+      card.className = 'cover reveal';
+      card.dataset.id = s.id;
+      const num = String(i + 1).padStart(2, '0');
+      card.innerHTML = `
+        <div class="cover-img">
+          <span class="cover-num">SERIES / ${num}</span>
+          <span class="cover-pin">${s.year}</span>
+          <img src="${s.coverUrl}" alt="${s.title} cover" loading="lazy" />
+        </div>
+        <div class="cover-meta">
+          <div class="title-block">
+            <h3>${s.title}</h3>
+            <div class="sub">${s.subtitle}</div>
+          </div>
+          <div class="count">${String(s.photos.length).padStart(2, '0')} photos</div>
+        </div>
+      `;
+      card.addEventListener('click', () => openSeries(s.id));
+      frag.appendChild(card);
+    });
+    seriesGrid.appendChild(frag);
+  }
+
+  function renderStats() {
+    const total = SERIES.reduce((a, s) => a + s.photos.length, 0);
+    $('statSeries').textContent = String(SERIES.length).padStart(2, '0');
+    $('statPhotos').textContent = String(total).padStart(2, '0');
+  }
+
+  /* ---------------- SERIES VIEW ---------------- */
+  function openSeries(id) {
+    const s = SERIES.find(x => x.id === id);
+    if (!s) return;
+    state.currentSeries = s;
+    document.body.classList.add('in-series');
+
+    $('svTitle').textContent   = s.title;
+    $('svDesc').textContent    = s.desc;
+    $('svCount').textContent   = String(s.photos.length).padStart(2, '0');
+    $('svYear').textContent    = s.year;
+    $('svEyebrow').textContent = `Series · ${s.subtitle}`;
+    $('bcCurrent').textContent = s.title;
+
+    masonry.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    s.photos.forEach((p, idx) => {
+      const fig = document.createElement('figure');
+      fig.className = 'photo reveal';
+      fig.innerHTML = `
+        <img src="${p.thumb}" alt="${p.title}" loading="lazy"
+             width="${p.w}" height="${p.h}" />
+        <span class="photo-num">${String(idx + 1).padStart(3, '0')}</span>
+      `;
+      fig.addEventListener('click', () => openLightbox(idx));
+      frag.appendChild(fig);
+    });
+    masonry.appendChild(frag);
+
+    observeReveals();
+
+    if (location.hash !== `#${s.id}`) location.hash = s.id;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function closeSeries() {
+    document.body.classList.remove('in-series');
+    state.currentSeries = null;
+    if (location.hash) history.replaceState(null, '', location.pathname);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  /* ---------------- LIGHTBOX ---------------- */
+  function openLightbox(idx) {
+    if (!state.currentSeries) return;
+    state.lbIndex = idx;
+    lightbox.classList.add('open');
+    document.body.classList.add('lb-open');
+    renderLightbox();
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.classList.remove('lb-open');
+    state.lbIndex = -1;
+  }
+
+  function renderLightbox() {
+    const s = state.currentSeries;
+    if (!s) return;
+    const i = state.lbIndex;
+    const p = s.photos[i];
+    if (!p) return;
+
+    const img = $('lbImg');
+    img.src = p.full;
+    img.alt = p.title;
+    img.width  = p.w;
+    img.height = p.h;
+
+    // title is clean (no time anymore)
+    $('lbTitle').innerHTML =
+      `<span class="accent">${String(i + 1).padStart(3, '0')}</span> · ${p.title.toUpperCase()}`;
+
+    const cam = CAMERAS[p.camera] || { body: '—', lens: '—' };
+    $('lbCamera').textContent = cam.body;
+    $('lbLens').textContent   = cam.lens;
+    $('lbSeries').textContent = `Series · ${s.title}`;
+
+    $('lbExif').innerHTML = `
+      <div class="row"><span>FOCAL</span><span>${p.focal}</span></div>
+      <div class="row"><span>APERTURE</span><span>${p.aperture}</span></div>
+      <div class="row"><span>SHUTTER</span><span>${p.shutter}</span></div>
+      <div class="row"><span>ISO</span><span>${p.iso}</span></div>
+      <div class="row"><span>FORMAT</span><span>RAW + JPEG</span></div>
+    `;
+
+    const slug = p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    $('lbUrl').textContent = `irvanmaulana.id/${s.id}/${slug}`;
+    $('lbUrl').href = `#${s.id}`;
+
+    // time is now separate from the title
+    $('lbDate').textContent = p.date;
+    $('lbTime').textContent = p.time;
+
+    $('lbIdx').textContent   = String(i + 1).padStart(2, '0');
+    $('lbTotal').textContent = String(s.photos.length).padStart(2, '0');
+
+    $('lbPrev').disabled = (i === 0);
+    $('lbNext').disabled = (i === s.photos.length - 1);
+
+    lightbox.scrollTop = 0;
+  }
+
+  function lbPrev() { if (state.lbIndex > 0) { state.lbIndex--; renderLightbox(); } }
+  function lbNext() {
+    if (state.currentSeries && state.lbIndex < state.currentSeries.photos.length - 1) {
+      state.lbIndex++; renderLightbox();
+    }
+  }
+
+  /* ---------------- BINDINGS ---------------- */
+  function bindGlobal() {
+    $('logo').addEventListener('click', closeSeries);
+    $('backBtn').addEventListener('click', closeSeries);
+    $('lbClose').addEventListener('click', closeLightbox);
+    $('lbPrev').addEventListener('click', lbPrev);
+    $('lbNext').addEventListener('click', lbNext);
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft')  lbPrev();
+        else if (e.key === 'ArrowRight') lbNext();
+      } else if (document.body.classList.contains('in-series')) {
+        if (e.key === 'Escape') closeSeries();
+      }
+    });
+  }
+
+  /* ---------------- DEEP LINK ---------------- */
+  function handleHash() {
+    const h = location.hash.replace('#', '');
+    if (h && SERIES.find(s => s.id === h)) {
+      if (!state.currentSeries || state.currentSeries.id !== h) openSeries(h);
+    } else if (state.currentSeries) {
+      closeSeries();
+    }
+  }
+
+  /* ---------------- REVEAL ---------------- */
+  let io = null;
+  function initObserver() {
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      return;
+    }
+    io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('visible');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+    observeReveals();
+  }
+  function observeReveals() {
+    if (!io) return;
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => io.observe(el));
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
